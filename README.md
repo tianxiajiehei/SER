@@ -1,71 +1,71 @@
-# 语音情感识别 (Speech Emotion Recognition - SER) 项目
+# Speech Emotion Recognition (SER) Project
 
-## 项目介绍
+## Project Introduction
 
-这是一个基于深度学习的语音情感识别系统，使用Facebook AI的Wav2Vec2预训练模型和Transformer架构来识别语音中的情感。该项目支持实时录音情感检测、TCP服务部署，并集成了姿态检测功能，实现多模态情感分析。
+This is a deep learning-based speech emotion recognition system that uses Facebook AI's Wav2Vec2 pre-trained model and Transformer architecture to identify emotions in speech. The project supports real-time audio recording and emotion detection, TCP service deployment, and integrates pose detection functionality to achieve multimodal emotion analysis.
 
-### 主要功能
+### Key Features
 
-- 实时音频录制和情感识别
-- 基于Wav2Vec2的高精度情感分类（准确率达99.6%）
-- 支持7种情感类别：愤怒、厌恶、恐惧、快乐、中性、悲伤和惊讶
-- TCP服务接口，便于集成到其他应用
-- 多进程并行处理音频和姿态检测
-- 简洁的命令行界面
+- Real-time audio recording and emotion recognition
+- High-precision emotion classification based on Wav2Vec2 (99.6% accuracy)
+- Support for 7 emotion categories: anger, disgust, fear, happiness, neutral, sadness, and surprise
+- TCP service interface for easy integration with other applications
+- Multi-process parallel processing of audio and pose detection
+- Clean command-line interface
 
-## 目录结构
+## Directory Structure
 
 ```
 SER/
-├── audio_prediction.py      # 音频录制和情感预测核心功能
-├── speech.py                # 录音预测封装模块
-├── main.py                  # 项目主入口
-├── tcp_server.py            # TCP服务器实现
-├── results/                 # 训练模型结果
-│   └── checkpoint-420/      # 训练好的模型文件
-├── TESS Toronto emotional speech set data/  # TESS情感语音数据集
-├── PoseDet/                 # 姿态检测相关代码
-├── datasets/                # 数据集目录
-├── Pic/                     # 图片资源目录
-├── runs/                    # 运行结果目录
-├── yolo11n.pt               # YOLO模型权重
-├── yolo11s-pose.pt          # YOLO姿态检测模型权重
-├── Speech Emotion Recognition Transformers - Wav2Vec2.ipynb  # 训练笔记本
-└── .venv/                   # Python虚拟环境
+├── audio_prediction.py      # Core functionality for audio recording and emotion prediction
+├── speech.py                # Recording and prediction wrapper module
+├── main.py                  # Project main entry point
+├── tcp_server.py            # TCP server implementation
+├── results/                 # Training model results
+│   └── checkpoint-420/      # Trained model files
+├── TESS Toronto emotional speech set data/  # TESS emotional speech dataset
+├── PoseDet/                 # Pose detection related code
+├── datasets/                # Dataset directory
+├── Pic/                     # Image resources directory
+├── runs/                    # Run results directory
+├── yolo11n.pt               # YOLO model weights
+├── yolo11s-pose.pt          # YOLO pose detection model weights
+├── Speech Emotion Recognition Transformers - Wav2Vec2.ipynb  # Training notebook
+└── .venv/                   # Python virtual environment
 ```
 
-## 数据集介绍
+## Dataset Introduction
 
-项目使用**TESS Toronto情感语音数据集**，这是一个高质量的情感语音语料库，包含：
+The project uses the **TESS Toronto Emotional Speech Set**, a high-quality emotional speech corpus containing:
 
-- 两个女性说话人：一位26岁(YAF)和一位64岁(OAF)的女演员
-- 7种情感类别：愤怒(angry)、厌恶(disgust)、恐惧(fear)、快乐(happy)、中性(neutral)、悲伤(sad)、惊喜(surprise/pleasant_surprise)
-- 每个说话人在每种情感下录制约200个不同单词
-- 总计约2800个WAV格式音频文件
-- 所有单词都以"Say the word _"的格式呈现
+- Two female speakers: a 26-year-old (YAF) and a 64-year-old (OAF) actress
+- 7 emotion categories: angry, disgust, fear, happy, neutral, sad, surprise/pleasant_surprise
+- Each speaker recorded approximately 200 different words for each emotion
+- Total of approximately 2800 WAV format audio files
+- All words are presented in the format "Say the word _"
 
-数据按说话人和情感分类组织在不同文件夹中，文件命名格式为`[说话人]_[单词]_[情感].wav`。
+Data is organized in separate folders by speaker and emotion, with file naming format `[speaker]_[word]_[emotion].wav`.
 
-## 技术栈
+## Technology Stack
 
 - **Python 3.8+**
-- **PyTorch/TorchAudio**: 音频处理和深度学习框架
-- **Transformers (Hugging Face)**: 提供Wav2Vec2预训练模型
-- **pyaudio**: 音频录制功能
-- **NumPy**: 数值计算
-- **Socket/Threading**: TCP服务器实现
-- **YOLO**: 姿态检测（可选功能）
+- **PyTorch/TorchAudio**: Audio processing and deep learning framework
+- **Transformers (Hugging Face)**: Provides Wav2Vec2 pre-trained model
+- **pyaudio**: Audio recording functionality
+- **NumPy**: Numerical calculations
+- **Socket/Threading**: TCP server implementation
+- **YOLO**: Pose detection (optional feature)
 
-## 安装指南
+## Installation Guide
 
-### 1. 克隆项目（如果适用）
+### 1. Clone the Project (if applicable)
 
 ```bash
 git clone <repository-url>
 cd SER
 ```
 
-### 2. 创建并激活虚拟环境
+### 2. Create and Activate Virtual Environment
 
 ```bash
 # Windows
@@ -77,69 +77,69 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. 安装依赖
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-如果requirements.txt不存在，请安装以下核心依赖：
+If requirements.txt doesn't exist, install the following core dependencies:
 
 ```bash
 pip install torch torchvision torchaudio transformers pyaudio numpy
 ```
 
-### 4. 准备数据集
+### 4. Prepare Dataset
 
-TESS数据集应放置在`TESS Toronto emotional speech set data`目录中。如果需要，您可以从以下链接下载：
+The TESS dataset should be placed in the `TESS Toronto emotional speech set data` directory. If needed, you can download it from:
 - [Kaggle: TESS Toronto emotional speech set](https://www.kaggle.com/ejlok1/toronto-emotional-speech-set-tess)
 
-### 5. 准备预训练模型
+### 5. Prepare Pre-trained Model
 
-确保`results/checkpoint-420`目录中包含以下文件：
+Ensure the `results/checkpoint-420` directory contains the following files:
 - `config.json`
 - `model.safetensors`
-- 其他必要的模型文件
+- Other necessary model files
 
-## 使用方法
+## Usage
 
-### 1. 基本使用 - 命令行预测
+### 1. Basic Usage - Command Line Prediction
 
-运行主程序进行实时录音和情感预测：
+Run the main program for real-time recording and emotion prediction:
 
 ```bash
 python main.py
 ```
 
-程序将录制5秒钟音频并输出检测到的情感和置信度。
+The program will record 5 seconds of audio and output the detected emotion and confidence score.
 
-### 2. 自定义录音时长
+### 2. Custom Recording Duration
 
-修改`main.py`中的录音时长参数：
+Modify the recording duration parameter in `main.py`:
 
 ```python
-emotion, score = detect_audio_emotion(duration=10)  # 录制10秒
+emotion, score = detect_audio_emotion(duration=10)  # Record for 10 seconds
 ```
 
-### 3. 启动TCP服务器
+### 3. Start TCP Server
 
-启动TCP服务器，提供网络API接口：
+Start the TCP server to provide network API interface:
 
 ```bash
 python tcp_server.py
 ```
 
-服务器默认监听在`0.0.0.0:8999`端口。
+The server listens on `0.0.0.0:8999` port by default.
 
-### 4. TCP API使用
+### 4. TCP API Usage
 
-连接到TCP服务器后，可以发送以下命令：
+After connecting to the TCP server, you can send the following commands:
 
-- `ping`: 测试连接，返回`pong`
-- `start`: 开始音频情感检测和姿态检测（如果可用），返回JSON格式的检测结果
-- `quit`/`exit`: 关闭连接
+- `ping`: Test connection, returns `pong`
+- `start`: Start audio emotion detection and pose detection (if available), returns JSON-formatted detection results
+- `quit`/`exit`: Close connection
 
-示例响应格式：
+Example response format:
 
 ```json
 {
@@ -157,100 +157,100 @@ python tcp_server.py
 }
 ```
 
-## API文档
+## API Documentation
 
 ### 1. audio_prediction.py
 
 #### detect_audio_emotion(duration=5, model_path="./results/checkpoint-420", base_model="facebook/wav2vec2-base")
 
-录制音频并预测情感。
+Record audio and predict emotion.
 
-- **参数**:
-  - `duration`: 录音时长（秒）
-  - `model_path`: 微调后的情感识别模型路径
-  - `base_model`: HuggingFace基础模型名
-- **返回值**:
-  - 元组`(emotion, score)`，分别为预测的情感标签和置信度
+- **Parameters**:
+  - `duration`: Recording duration (seconds)
+  - `model_path`: Path to the fine-tuned emotion recognition model
+  - `base_model`: HuggingFace base model name
+- **Returns**:
+  - Tuple `(emotion, score)`, representing predicted emotion label and confidence
 
 #### record_audio(duration=5, sample_rate=16000)
 
-录制音频。
+Record audio.
 
-- **参数**:
-  - `duration`: 录音时长（秒）
-  - `sample_rate`: 采样率
-- **返回值**:
-  - 元组`(waveform, sample_rate)`
+- **Parameters**:
+  - `duration`: Recording duration (seconds)
+  - `sample_rate`: Sampling rate
+- **Returns**:
+  - Tuple `(waveform, sample_rate)`
 
 #### predict_emotion(waveform, sample_rate, model, feature_extractor)
 
-预测音频情感。
+Predict audio emotion.
 
-- **参数**:
-  - `waveform`: 音频波形张量
-  - `sample_rate`: 采样率
-  - `model`: 音频分类模型
-  - `feature_extractor`: 特征提取器
-- **返回值**:
-  - 元组`(emotion, score)`
+- **Parameters**:
+  - `waveform`: Audio waveform tensor
+  - `sample_rate`: Sampling rate
+  - `model`: Audio classification model
+  - `feature_extractor`: Feature extractor
+- **Returns**:
+  - Tuple `(emotion, score)`
 
 ### 2. tcp_server.py
 
 #### start_server(host="0.0.0.0", port=8999)
 
-启动TCP服务器。
+Start the TCP server.
 
-- **参数**:
-  - `host`: 主机地址
-  - `port`: 端口号
+- **Parameters**:
+  - `host`: Host address
+  - `port`: Port number
 
 #### run_audio_detection(duration_seconds=5)
 
-运行音频情感检测。
+Run audio emotion detection.
 
-- **参数**:
-  - `duration_seconds`: 录音时长
-- **返回值**:
-  - 字典，包含情感检测结果
+- **Parameters**:
+  - `duration_seconds`: Recording duration
+- **Returns**:
+  - Dictionary containing emotion detection results
 
-## 模型训练
+## Model Training
 
-项目包含Jupyter笔记本`Speech Emotion Recognition Transformers - Wav2Vec2.ipynb`用于模型训练和微调。您可以使用它：
+The project includes the Jupyter notebook `Speech Emotion Recognition Transformers - Wav2Vec2.ipynb` for model training and fine-tuning. You can use it to:
 
-1. 加载和预处理TESS数据集
-2. 微调Wav2Vec2模型
-3. 评估模型性能
-4. 保存最佳模型
+1. Load and preprocess the TESS dataset
+2. Fine-tune the Wav2Vec2 model
+3. Evaluate model performance
+4. Save the best model
 
-## 注意事项
+## Notes
 
-1. 确保您的系统有可用的麦克风设备
-2. 录音时尽量保持环境安静，以获得更准确的结果
-3. 首次使用时，模型加载可能需要一些时间
-4. 姿态检测功能是可选的，需要确保YOLO模型权重文件存在
-5. TCP服务器支持多客户端连接，但为获得最佳性能，建议限制并发连接数
+1. Ensure your system has an available microphone device
+2. Try to keep the environment quiet during recording for more accurate results
+3. Model loading may take some time on first use
+4. The pose detection feature is optional and requires the YOLO model weight files
+5. The TCP server supports multiple client connections, but for optimal performance, it's recommended to limit concurrent connections
 
-## 性能指标
+## Performance Metrics
 
-- **准确率**: 99.6%
-- **支持的情感类别**: 7种
-- **实时性**: 支持近实时处理（取决于硬件性能）
+- **Accuracy**: 99.6%
+- **Supported Emotion Categories**: 7
+- **Real-time Capability**: Supports near real-time processing (depending on hardware performance)
 
-## 扩展和改进
+## Extensions and Improvements
 
-1. 添加更多情感类别支持
-2. 集成更多数据源进行模型训练
-3. 添加Web界面
-4. 优化实时处理性能
-5. 添加更多语言支持
+1. Add support for more emotion categories
+2. Integrate more data sources for model training
+3. Add web interface
+4. Optimize real-time processing performance
+5. Add support for more languages
 
-## 许可证
+## License
 
-本项目采用MIT许可证。
+This project is licensed under the MIT License.
 
-## 参考资料
+## References
 
 - [Hugging Face Transformers](https://huggingface.co/docs/transformers/index)
 - [PyTorch Audio](https://pytorch.org/audio/stable/index.html)
 - [TESS Toronto emotional speech set](https://www.kaggle.com/ejlok1/toronto-emotional-speech-set-tess)
-- [Wav2Vec2论文](https://arxiv.org/abs/2006.11477)
+- [Wav2Vec2 Paper](https://arxiv.org/abs/2006.11477)
